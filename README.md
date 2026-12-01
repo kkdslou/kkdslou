@@ -30,7 +30,7 @@
 A minimal glass-style personal website with social links and an interactive project catalog.
 
 - Glass interface · dark and light themes
-- English · Українська · Polski
+- English · Polski
 - Responsive desktop and mobile layout
 - Project details and development status
 - Automatic deployment with GitHub Actions
