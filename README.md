@@ -2,12 +2,12 @@
 
 # kkdslou
 
-**Game & software development · One Eye Studio**
+**Software & web development**
 
 [![Website](https://img.shields.io/badge/Website-kkdslou-7772be?style=for-the-badge)](https://kkdslou.github.io/kkdslou/)
 [![Deploy portfolio](https://github.com/kkdslou/kkdslou/actions/workflows/pages.yml/badge.svg)](https://github.com/kkdslou/kkdslou/actions/workflows/pages.yml)
 
-[GitHub](https://github.com/kkdslou) · [Steam](https://steamcommunity.com/id/kkdslou) · [SoundCloud](https://soundcloud.com/kkdslou) · [Telegram](https://t.me/adapter4me) · [Discord](https://discord.gg/cuFA5NBXk9)
+[GitHub](https://github.com/kkdslou) · [Telegram](https://t.me/adapter4me) · [Telegram Channel](https://t.me/kkdslouu) · [Telegram Chat](https://t.me/kkdslouchat) · [YouTube](https://www.youtube.com/@kkdslou)
 
 </div>
 
@@ -15,15 +15,10 @@
 
 ## Projects
 
-| Applications | Games |
-| :--- | :--- |
-| [ERA Launcher](https://era-website-a3c.pages.dev/) — game launcher & library | **AXIPSO** — stylized multiplayer game |
-| [Tworivo](https://github.com/kkdslou/Tworivo) — idea & project manager | **Favorite Time** — independent fan project |
-| | **Last WIN** — multiplayer card game concept |
-
-| Websites | Studio |
-| :--- | :--- |
-| **Linvo** — English & Polish learning | **One Eye Studio** — independent development studio |
+| Project | Category | Description |
+| :--- | :--- | :--- |
+| [Tworivo](https://github.com/kkdslou/Tworivo) | Applications | Cross-platform idea & project manager |
+| **Linvo** | Websites | English & Polish learning |
 
 ## Portfolio
 
