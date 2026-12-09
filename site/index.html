@@ -11,10 +11,11 @@
 <script>
 const projects=[
  {name:'Tworivo',icon:'T',type:'apps',tint:'#2cbdad42',status:'development',en:'Cross-platform idea manager.',detailEn:'A workspace for ideas and projects with planned cross-device synchronization.',url:'https://github.com/kkdslou/Tworivo'},
- {name:'Linvo',icon:'L',type:'web',tint:'#4bc3d145',status:'development',en:'English & Polish learning.',detailEn:'A web project for practicing English and Polish.'}
+ {name:'Linvo',icon:'L',type:'web',tint:'#4bc3d145',status:'development',en:'English & Polish learning.',detailEn:'A web project for practicing English and Polish.'},
+ {name:'ELOgring',icon:'E',type:'web',tint:'#e74b4b50',status:'development',en:'Independent competitive Fortnite platform.',detailEn:'An independent competitive Fortnite platform with leaderboards and competitive modes. Matchmaking integration is in development.',url:'https://kkdslou.github.io/ELOgring/'}
 ];
 const strings={"en":{"projects":"Projects","apps":"Apps","web":"Websites","development":"In development","paused":"Paused","concept":"Concept","visit":"Open project","support":"Support","language":"Language","social":"Social media","theme":"Change theme","close":"Close","telegramChannel":"Telegram Channel","telegramChat":"Telegram Chat"},"pl":{"projects":"Projekty","apps":"Aplikacje","web":"Strony internetowe","development":"W trakcie tworzenia","paused":"Wstrzymany","concept":"Koncepcja","visit":"Otwórz projekt","support":"Wesprzyj","language":"Język","social":"Media społecznościowe","theme":"Zmień motyw","close":"Zamknij","telegramChannel":"Kanał Telegram","telegramChat":"Czat Telegram"}};
-const polish={"Tworivo":"Przestrzeń na pomysły i projekty z planowaną synchronizacją między urządzeniami.","Linvo":"Projekt internetowy do nauki języka angielskiego i polskiego."};
+const polish={"Tworivo":"Przestrzeń na pomysły i projekty z planowaną synchronizacją między urządzeniami.","Linvo":"Projekt internetowy do nauki języka angielskiego i polskiego.","ELOgring":"Niezależna platforma rywalizacji w Fortnite z rankingami i trybami turniejowymi. Integracja matchmakingu jest w trakcie tworzenia."};
 
 const $=id=>document.getElementById(id);
 function read(key,fallback){try{return localStorage.getItem(key)||fallback}catch{return fallback}}
