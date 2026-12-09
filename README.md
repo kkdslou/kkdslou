@@ -17,7 +17,7 @@
 | :--- | :--- | :--- |
 | [Tworivo](https://github.com/kkdslou/Tworivo) | Applications | Cross-platform idea & project manager |
 | **Linvo** | Websites | English & Polish learning |
-| [ELOgring](https://kkdslou.github.io/ELOgrind/) | Websites | Independent competitive Fortnite platform |
+| [ELOgrind](https://kkdslou.github.io/ELOgrind/) | Websites | Independent competitive Fortnite platform |
 
 ## Portfolio
 
