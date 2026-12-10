@@ -39,7 +39,7 @@ The site has no build dependencies. Open [`site/index.html`](site/index.html) lo
 
 <div align="center">
 
-[![Support on monobank](https://img.shields.io/badge/Support-monobank-242424?style=for-the-badge)](https://send.monobank.ua/jar/A2U3KDAYw)
+[![Support on monobank](https://img.shields.io/badge/Support-monobank-242424?style=for-the-badge)](https://send.monobank.ua/jar/9bu5kLr3mu)
 
 Voluntary support for independent projects.
 
