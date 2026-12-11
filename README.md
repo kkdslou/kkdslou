@@ -27,6 +27,7 @@ A minimal glass-style personal website with social links and an interactive proj
 - English · Polski
 - Responsive desktop and mobile layout
 - Project details and development status
+- Chronological news feed
 - Automatic deployment with GitHub Actions
 
 ## Development
@@ -34,6 +35,22 @@ A minimal glass-style personal website with social links and an interactive proj
 `HTML` · `CSS` · `JavaScript` · `GitHub Pages`
 
 The site has no build dependencies. Open [`site/index.html`](site/index.html) locally to preview it. The [Pages workflow](.github/workflows/pages.yml) deploys the `site/` directory when changes are pushed to `main`.
+
+## News publishing
+
+Edit [`site/news.json`](site/news.json) to publish a news post. Add an object to the JSON array with a date, title and body. The feed sorts posts newest first. Example structure (not published):
+
+```json
+[
+  {
+    "date": "2026-12-11",
+    "title": {"en": "Update title", "pl": "Tytuł aktualizacji"},
+    "body": {"en": "Update text.", "pl": "Treść aktualizacji."}
+  }
+]
+```
+
+A single string is also supported for either text field. Optional fields: `url` (HTTPS link), `image` (a local file in `site/`), and `imageAlt` (description). Commit to `main` to deploy.
 
 ## Support
 
