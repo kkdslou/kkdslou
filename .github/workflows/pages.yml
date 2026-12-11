@@ -21,6 +21,30 @@ jobs:
       - uses: actions/configure-pages@v5
       - name: Validate portfolio
         run: test -s site/index.html
+      - name: Resolve public fundraising data
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request, re, datetime
+          from pathlib import Path
+          result = {}
+          try:
+              body = json.dumps({"c":"hello","clientId":"9bu5kLr3mu"}).encode()
+              req = urllib.request.Request("https://send.monobank.ua/api/handler", data=body, headers={"Content-Type":"application/json","Accept":"application/json"})
+              with urllib.request.urlopen(req, timeout=12) as response:
+                  info = json.load(response)
+              long_id = info.get("longJarId") or info.get("extJarId")
+              if not isinstance(long_id, str) or not re.fullmatch(r"[A-Za-z0-9_-]{16,100}",long_id):
+                  raise ValueError("Public jar ID unavailable")
+              result["longJarId"] = long_id
+              with urllib.request.urlopen("https://api.monobank.ua/bank/jar/"+long_id, timeout=12) as response:
+                  jar = json.load(response)
+              if jar.get("currency") == 980 and all(type(jar.get(k)) is int and 0 <= jar[k] <= 9007199254740991 for k in ("amount","goal")):
+                  result.update(amount=jar["amount"], goal=jar["goal"], currency=980, updatedAt=datetime.datetime.now(datetime.timezone.utc).isoformat())
+              print("Public jar identifier resolved")
+          except Exception:
+              print("::warning::Public jar statistics could not be resolved; donation link remains available.")
+          Path("site/fundraising.json").write_text(json.dumps(result), encoding="utf-8")
+          PY
       - name: Select unique artifact name
         id: name
         run: echo "value=github-pages-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_OUTPUT"
