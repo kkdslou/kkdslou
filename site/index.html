@@ -28,7 +28,7 @@ function openProject(p){selected=p;$('detailTitle').textContent=p.name;$('detail
 
 const fund={id:null,data:null,state:'fundConnecting',busy:false,loaded:false,delay:60000,timer:null};
 function validFund(x){return x&&Number.isSafeInteger(x.amount)&&x.amount>=0&&Number.isSafeInteger(x.goal)&&x.goal>=0&&x.currency===980}
-function validId(x){return typeof x==='string'&&/^[A-Za-z0-9_-]{16,100}$/.test(x)}
+function validId(x){return typeof x==='string'&&/^[A-Za-z0-9_-]{1,128}$/.test(x)}
 function updateFundUI(){
   $('fundTitle').textContent=tr('fundTitle');
   $('fundState').textContent=tr(fund.state);
@@ -51,7 +51,7 @@ async function refreshFund(){
     if(!fund.loaded){const config=await fundFetch('./fundraising.json');if(validId(config.longJarId)){fund.id=config.longJarId;fund.loaded=true}if(validFund(config)&&Number.isFinite(Date.parse(config.updatedAt))){fund.data=config;fund.state='fundCached';updateFundUI()}}
     if(!fund.id)throw Error('Missing public jar ID');
     const result=await fundFetch('https://api.monobank.ua/bank/jar/'+encodeURIComponent(fund.id));
-    if(!validFund(result))throw Error('Invalid public data');
+    if(!validFund(result)||!['9bu5kLr3mu','jar/9bu5kLr3mu'].includes(result.jarId))throw Error('Invalid public data');
     fund.data={amount:result.amount,goal:result.goal,currency:result.currency,updatedAt:new Date().toISOString()};
     fund.state='fundLive';fund.delay=60000;
   }catch{fund.state=fund.data?'fundCached':'fundUnavailable';fund.delay=Math.min(300000,fund.delay*2)}
