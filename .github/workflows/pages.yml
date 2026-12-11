@@ -24,41 +24,14 @@ jobs:
       - name: Resolve public fundraising data
         run: |
           python3 - <<'PY'
-          import json, urllib.request, urllib.error, re, datetime
+          import json, urllib.request, urllib.error, datetime
           from pathlib import Path
-          result = {}
-          stage = "lookup"
-          def get_json(url, body=None):
-              headers = {"Accept":"application/json","User-Agent":"kkdslou-portfolio/1.0"}
-              if body is not None:
-                  headers["Content-Type"] = "application/json"
-              req = urllib.request.Request(url, data=json.dumps(body).encode() if body is not None else None, headers=headers)
-              with urllib.request.urlopen(req, timeout=15) as response:
-                  return json.load(response)
-          def valid_id(value):
-              return isinstance(value, str) and re.fullmatch(r"[A-Za-z0-9_-]{1,128}", value)
+          long_id = "3dhvUs9SNCYY1smVzUVv8Fef6mVEobQ7"
+          result = {"longJarId": long_id}
           try:
-              config = Path("site/fundraising.json")
-              if config.exists():
-                  long_id = json.loads(config.read_text(encoding="utf-8")).get("longJarId")
-              else:
-                  long_id = None
-              if not valid_id(long_id):
-                  for client_id in ("jar/9bu5kLr3mu", "9bu5kLr3mu"):
-                      try:
-                          info = get_json("https://send.monobank.ua/api/handler", {"c":"hello","clientId":client_id})
-                          long_id = info.get("longJarId") or info.get("extJarId")
-                          if valid_id(long_id):
-                              break
-                      except urllib.error.HTTPError as exc:
-                          print(f"::warning::Public lookup returned HTTP {exc.code}")
-                          if exc.code == 429:
-                              raise
-              if not valid_id(long_id):
-                  raise ValueError("Missing public jar identifier")
-              result["longJarId"] = long_id
-              stage = "statistics"
-              jar = get_json("https://api.monobank.ua/bank/jar/"+long_id)
+              req = urllib.request.Request("https://api.monobank.ua/bank/jar/"+long_id, headers={"Accept":"application/json","User-Agent":"kkdslou-portfolio/1.0"})
+              with urllib.request.urlopen(req, timeout=15) as response:
+                  jar = json.load(response)
               if jar.get("jarId") not in ("9bu5kLr3mu","jar/9bu5kLr3mu"):
                   raise ValueError("Jar identifier mismatch")
               if jar.get("currency") != 980 or not all(type(jar.get(k)) is int and 0 <= jar[k] <= 9007199254740991 for k in ("amount","goal")):
@@ -66,9 +39,11 @@ jobs:
               result.update(amount=jar["amount"],goal=jar["goal"],currency=980,updatedAt=datetime.datetime.now(datetime.timezone.utc).isoformat())
               print("Public jar statistics validated")
           except urllib.error.HTTPError as exc:
-              print(f"::warning::Public jar {stage} returned HTTP {exc.code}")
+              print(f"::warning::Public jar statistics returned HTTP {exc.code}")
+          except ValueError as exc:
+              print(f"::warning::Public jar validation failed: {exc}")
           except Exception as exc:
-              print(f"::warning::Public jar {stage} failed ({type(exc).__name__})")
+              print(f"::warning::Public jar statistics failed ({type(exc).__name__})")
           Path("site/fundraising.json").write_text(json.dumps(result), encoding="utf-8")
           PY
       - name: Select unique artifact name
