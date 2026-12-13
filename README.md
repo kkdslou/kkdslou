@@ -11,22 +11,6 @@
 
 ---
 
-## News publishing
-
-Edit [`site/news.json`](site/news.json) to publish a news post. Add an object to the JSON array with a date, title and body. The feed sorts posts newest first. Example structure (not published):
-
-```json
-[
-  {
-    "date": "2026-12-11",
-    "title": {"en": "Update title", "pl": "Tytuł aktualizacji"},
-    "body": {"en": "Update text.", "pl": "Treść aktualizacji."}
-  }
-]
-```
-
-A single string is also supported for either text field. Optional fields: `url` (HTTPS link), `image` (a local file in `site/`), and `imageAlt` (description). Commit to `main` to deploy.
-
 ## Support
 
 <div align="center">
